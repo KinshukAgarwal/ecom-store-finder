@@ -87,3 +87,8 @@ Outputs:
 - `check_ip.py` is chunked and uses a progress file (`progress.txt`) to resume.
 - `run_crux_batch.py` rate-limits to ~140 requests/minute and uses a progress file (`crux_progress.txt`) to resume.
 - `run_crux_batch.py` reads `API_KEY` from the environment. If you prefer `.env`, call `load_dotenv()` at the top of the script or export the key before running.
+
+## Large Files And Git Ignore
+To keep the repo lightweight and avoid GitHub push limits, large generated data files (CSV/Parquet and similar outputs) are excluded via `.gitignore`. If you don’t see data files in this repo, that’s expected.
+
+To regenerate data locally, follow the steps in **Stage 1** and **Stage 2** above. If you want to track large outputs in Git, consider using `git-lfs` or store them in external storage instead.
